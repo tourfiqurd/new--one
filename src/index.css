@@ -1,0 +1,424 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Anek Bangla", "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
+  --font-latin: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+
+  --color-brand-950: #042E1B;
+  --color-brand-900: #064526;
+  --color-brand-800: #095530;
+  --color-brand-700: #0B6B3A;
+  --color-brand-600: #118248;
+  --color-brand-100: #DCF2E4;
+  --color-brand-50: #ECF7F0;
+
+  --color-canvas: #FAFBF7;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F4FAF6;
+  --color-ink: #0E1B2A;
+  --color-ink-muted: #4C5D55;
+  --color-line: #DCE5DF;
+}
+
+.dark {
+  --color-canvas: #0B1510;
+  --color-surface: #112019;
+  --color-surface-subtle: #162A21;
+  --color-ink: #EAF4EE;
+  --color-ink-muted: #9CB4A7;
+  --color-line: #233D30;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  select option {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-radial-backdrop {
+  background:
+    radial-gradient(
+      52% 68% at 86% 62%,
+      rgba(213, 241, 224, 0.72) 0%,
+      rgba(229, 246, 235, 0.44) 44%,
+      rgba(250, 251, 247, 0) 78%
+    ),
+    radial-gradient(
+      34% 48% at 54% 92%,
+      rgba(232, 247, 237, 0.42) 0%,
+      rgba(250, 251, 247, 0) 72%
+    ),
+    #FAFBF7;
+}
+
+.dark .hero-radial-backdrop {
+  background:
+    radial-gradient(
+      52% 68% at 86% 62%,
+      rgba(17, 130, 72, 0.22) 0%,
+      rgba(11, 107, 58, 0.1) 44%,
+      rgba(11, 21, 16, 0) 78%
+    ),
+    radial-gradient(
+      36% 48% at 48% 92%,
+      rgba(17, 130, 72, 0.12) 0%,
+      rgba(11, 21, 16, 0) 72%
+    ),
+    #0B1510;
+}
+
+.hero-ring {
+  border: 1px solid rgba(11, 107, 58, 0.085);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.dark .hero-ring {
+  border-color: rgba(124, 224, 168, 0.12);
+}
+
+.mockup-tilt {
+  transform: perspective(1600px) rotateY(-6deg) rotateX(1.5deg) rotateZ(-1.6deg);
+  transform-origin: center center;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mockup-tilt:hover {
+  transform: perspective(1600px) rotateY(-2deg) rotateX(0.5deg) rotateZ(-0.6deg);
+}
+
+@media (max-width: 1023px) {
+  .mockup-tilt {
+    transform: none;
+  }
+  .mockup-tilt:hover {
+    transform: none;
+  }
+}
+
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float-slow {
+  animation: subtleFloat 6.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: subtleFloat 6.5s ease-in-out 2.4s infinite;
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-slide-up-delayed {
+  animation: fadeSlideUp 620ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mockup-tilt,
+  .mockup-tilt:hover {
+    transform: none;
+    transition: none;
+  }
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-fade-slide-up,
+  .animate-fade-slide-up-delayed {
+    animation: none;
+  }
+  body {
+    transition: none;
+  }
+}
+
+/* Right-facing completely transparent scrollbar for the collapsible sidebar */
+.sidebar-scroll-transparent {
+  direction: ltr;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.sidebar-scroll-transparent::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scroll-transparent::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll-transparent::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.sidebar-scroll-transparent::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Default unnamed @page forces Chrome/Edge/Firefox/Safari to pick A4 Landscape
+   instead of falling back to OS Portrait Legal/Letter. Portrait modals (Admit Card,
+   Payment Slip) dynamically push an unnamed A4 portrait rule via printPage.ts. */
+@page {
+  size: A4 landscape;
+  margin: 5mm;
+}
+
+@media print {
+  html,
+  body,
+  .dark,
+  .dark body {
+    background: #FFFFFF !important;
+    color: #0E1B2A !important;
+    color-scheme: light !important;
+    overflow: visible !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* When a printable modal portal is mounted directly on <body>, completely hide #root so only the sheet prints */
+  body:has(> .print-modal-portal) > #root {
+    display: none !important;
+  }
+
+  .print-modal-portal {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .print-modal-portal > div {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .print-modal-portal * {
+    max-height: none !important;
+  }
+
+  .print-landscape {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    color: #0E1B2A !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .result-card-a4-landscape {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 194mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 1.5mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .result-card-a4-landscape > .result-card-inner-frame,
+  .result-card-a4-landscape .result-card-body {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  .result-card-a4-landscape table {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .print-portrait {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    color: #0E1B2A !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-exact {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-landscape table,
+  .print-portrait table {
+    border-collapse: collapse !important;
+  }
+
+  .print-landscape tr,
+  .print-portrait tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-card-page {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 194mm;
+    background: #FFFFFF !important;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+}
+
+/* Multi-exam side-by-side A4 Landscape grid (stacks on narrow mobile screens,
+   always 2-column on desktop >= 900px, print, and offscreen PDF capture) */
+.result-card-exam-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+@media (min-width: 900px) {
+  .result-card-exam-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .result-card-exam-grid-2 > .result-card-exam-span-full {
+    grid-column: 1 / -1;
+  }
+}
+
+.pdf-capture-active .result-card-exam-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+.pdf-capture-active .result-card-exam-grid-2 > .result-card-exam-span-full {
+  grid-column: 1 / -1 !important;
+}
+
+.pdf-capture-active .result-card-table-scroll {
+  overflow: visible !important;
+}
+
+.pdf-capture-active .result-card-a4-landscape {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.pdf-capture-active .result-card-a4-landscape .result-card-dossier-dl {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+.pdf-capture-active .result-card-a4-landscape .result-card-summary-7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+}
+
+.pdf-capture-active .result-card-a4-landscape .result-card-summary-8 {
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+}
+
+@media print {
+  .result-card-exam-grid-2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 4.5mm !important;
+  }
+
+  .result-card-exam-grid-2 > .result-card-exam-span-full {
+    grid-column: 1 / -1 !important;
+  }
+
+  .result-card-table-scroll {
+    overflow: visible !important;
+  }
+}
+
+/* Guarantee dark-mode screen styling never leaks into offscreen PDF capture wrappers */
+.pdf-export-staging {
+  position: fixed;
+  left: -99999px;
+  top: 0;
+  z-index: -100;
+  pointer-events: none;
+  background: #FFFFFF;
+}
