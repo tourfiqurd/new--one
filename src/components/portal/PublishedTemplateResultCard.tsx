@@ -178,7 +178,7 @@ export function PublishedTemplateResultCardSheet({
               src={schoolLogoUrl!.trim()}
               alt=""
               onError={() => setWmFailed(true)}
-              className="h-[340px] w-[340px] object-contain opacity-[0.05] grayscale sm:h-[380px] sm:w-[380px] print:h-[110mm] print:w-[110mm] print:opacity-[0.06] print:grayscale"
+              className="h-[360px] w-[360px] object-contain opacity-[0.12] grayscale sm:h-[420px] sm:w-[420px] print:h-[118mm] print:w-[118mm] print:opacity-[0.13] print:grayscale"
             />
           </div>
         )}
@@ -427,7 +427,7 @@ export function PublishedTemplateResultCardSheet({
                     }`}
                   >
                     <table
-                      className={`h-full w-full table-fixed border-collapse border-[1.2px] border-[#4B5563] bg-white text-[#111827] dark:border-[#4B5F55] dark:bg-[#0F1914] dark:text-[#EDF3EF] print:border-[#4B5563] print:bg-white print:text-[#111827] ${tableTextClass}`}
+                      className={`h-full w-full table-fixed border-collapse border-[1.2px] border-[#4B5563] bg-transparent text-[#111827] dark:border-[#4B5F55] dark:bg-transparent dark:text-[#EDF3EF] print:border-[#4B5563] print:bg-transparent print:text-[#111827] ${tableTextClass}`}
                     >
                       <colgroup>
                         <col style={{ width: `${colWidths.serialW}%` }} />
@@ -447,30 +447,30 @@ export function PublishedTemplateResultCardSheet({
                       </colgroup>
                       <thead>
                         {/* Light Low-Ink Exam Section Banner (no heavy solid fill) */}
-                        <tr className="border-b-[1.5px] border-[#374151] bg-[#F2F4F5] text-[#111827] dark:border-[#5D7568] dark:bg-[#192821] dark:text-[#F0F5F2] print:border-[#374151] print:bg-[#F3F4F6] print:text-[#111827]">
+                        <tr className="border-b-[1.5px] border-[#374151] bg-[#F2F4F5]/60 text-[#111827] dark:border-[#5D7568] dark:bg-[#192821]/60 dark:text-[#F0F5F2] print:border-[#374151] print:bg-[#F3F4F6]/55 print:text-[#111827]">
                           <th
                             colSpan={totalColCount}
                             className={`${isSideBySide ? 'px-2.5 py-[5px]' : 'px-3 py-1.5'} text-left`}
                           >
                             <div
                               className={`flex flex-wrap items-center justify-between gap-1 font-extrabold ${
-                                isSideBySide ? 'text-[11.2px]' : 'text-[12.5px]'
+                                isSideBySide ? 'text-[11px]' : 'text-[12.5px]'
                               }`}
                             >
                               <span className="min-w-0 truncate">{section.name}</span>
                               <span
                                 className={`tabular-nums shrink-0 font-bold text-[#374151] dark:text-[#CBD9D1] print:text-[#374151] ${
-                                  isSideBySide ? 'text-[9.6px]' : 'text-[11px]'
+                                  isSideBySide ? 'text-[9.5px]' : 'text-[11px]'
                                 }`}
                               >
-                                ওজন {toBengaliDigits(section.weightPercent)}% · {toBengaliDigits(section.totalObtained)}/{toBengaliDigits(section.totalFullMarks)} ({toBengaliDigits(section.percentage)}%)
+                                মূল্যায়ন · {toBengaliDigits(section.weightPercent)}% · {toBengaliDigits(section.totalObtained)}/{toBengaliDigits(section.totalFullMarks)} ({toBengaliDigits(section.percentage)}%)
                               </span>
                             </div>
                           </th>
                         </tr>
                         {/* Larger, Clearer Column Sub-header */}
                         <tr
-                          className={`border-b border-[#6B7280] bg-[#FAFAFB] font-extrabold text-[#111827] dark:border-[#4B5F55] dark:bg-[#15221C] dark:text-[#F0F5F2] print:border-[#6B7280] print:bg-[#FAFAFB] print:text-[#111827] ${thTextClass}`}
+                          className={`border-b border-[#6B7280] bg-transparent font-extrabold text-[#111827] dark:border-[#4B5F55] dark:bg-transparent dark:text-[#F0F5F2] print:border-[#6B7280] print:bg-transparent print:text-[#111827] ${thTextClass}`}
                         >
                           <th className="border border-[#B8C0C5] px-[2px] text-center align-middle dark:border-[#33463C] print:border-[#B8C0C5]">
                             ক্রমিক নম্বর
@@ -534,7 +534,7 @@ export function PublishedTemplateResultCardSheet({
                               return (
                                 <tr
                                   key={entry.id}
-                                  className="border-y border-y-[#4B5563] bg-[#F8F9FA] dark:border-y-[#5D7568] dark:bg-[#15241D] print:border-y-[#4B5563] print:bg-[#F8F9FA]"
+                                  className="border-y border-y-[#4B5563] bg-transparent dark:border-y-[#5D7568] dark:bg-transparent print:border-y-[#4B5563] print:bg-transparent"
                                 >
                                   <td
                                     className={`tabular-nums border border-[#B8C0C5] ${cellPadX} ${cellPadY} text-center font-bold text-[#111827] dark:border-[#33463C] dark:text-[#EDF3EF] print:border-[#B8C0C5] print:text-[#111827]`}
@@ -632,12 +632,12 @@ export function PublishedTemplateResultCardSheet({
                                   return (
                                     <tr
                                       key={m.id}
-                                      className={`bg-white dark:bg-[#121F19] print:bg-white ${groupEdgeClass}`}
+                                      className={`bg-transparent dark:bg-transparent print:bg-transparent ${groupEdgeClass}`}
                                     >
                                       {isFirst && (
                                         <td
                                           rowSpan={spanCount}
-                                          className={`tabular-nums border border-[#B8C0C5] bg-[#F7F8F9] ${cellPadX} ${cellPadY} text-center align-middle font-bold text-[#111827] dark:border-[#33463C] dark:bg-[#17261F] dark:text-[#EDF3EF] print:border-[#B8C0C5] print:bg-[#F7F8F9] print:text-[#111827]`}
+                                          className={`tabular-nums border border-[#B8C0C5] bg-transparent ${cellPadX} ${cellPadY} text-center align-middle font-bold text-[#111827] dark:border-[#33463C] dark:bg-transparent dark:text-[#EDF3EF] print:border-[#B8C0C5] print:bg-transparent print:text-[#111827]`}
                                         >
                                           {serialLabel}
                                         </td>
@@ -706,7 +706,7 @@ export function PublishedTemplateResultCardSheet({
                                         <>
                                           <td
                                             rowSpan={spanCount}
-                                            className={`tabular-nums border border-[#B8C0C5] bg-[#F7F8F9] ${cellPadX} ${cellPadY} text-center align-middle font-extrabold text-[#111827] dark:border-[#33463C] dark:bg-[#17261F] dark:text-[#EDF3EF] print:border-[#B8C0C5] print:bg-[#F7F8F9] print:text-[#111827]`}
+                                            className={`tabular-nums border border-[#B8C0C5] bg-transparent ${cellPadX} ${cellPadY} text-center align-middle font-extrabold text-[#111827] dark:border-[#33463C] dark:bg-transparent dark:text-[#EDF3EF] print:border-[#B8C0C5] print:bg-transparent print:text-[#111827]`}
                                           >
                                             <span
                                               className={`block leading-tight ${
@@ -725,7 +725,7 @@ export function PublishedTemplateResultCardSheet({
                                           </td>
                                           <td
                                             rowSpan={spanCount}
-                                            className={`border border-[#B8C0C5] bg-[#F7F8F9] ${cellPadX} ${cellPadY} text-center align-middle font-bold dark:border-[#33463C] dark:bg-[#17261F] print:border-[#B8C0C5] print:bg-[#F7F8F9] ${
+                                            className={`border border-[#B8C0C5] bg-transparent ${cellPadX} ${cellPadY} text-center align-middle font-bold dark:border-[#33463C] dark:bg-transparent print:border-[#B8C0C5] print:bg-transparent ${
                                               isSideBySide ? 'text-[9px]' : 'text-[10.5px]'
                                             } ${
                                               entry.passed
@@ -741,7 +741,7 @@ export function PublishedTemplateResultCardSheet({
                                           </td>
                                           <td
                                             rowSpan={spanCount}
-                                            className={`border border-[#B8C0C5] bg-[#F7F8F9] ${cellPadX} ${cellPadY} text-center align-middle font-extrabold dark:border-[#33463C] dark:bg-[#17261F] print:border-[#B8C0C5] print:bg-[#F7F8F9] ${
+                                            className={`border border-[#B8C0C5] bg-transparent ${cellPadX} ${cellPadY} text-center align-middle font-extrabold dark:border-[#33463C] dark:bg-transparent print:border-[#B8C0C5] print:bg-transparent ${
                                               isSideBySide ? 'text-[11px]' : 'text-[13px]'
                                             } ${
                                               entry.passed
@@ -753,7 +753,7 @@ export function PublishedTemplateResultCardSheet({
                                           </td>
                                           <td
                                             rowSpan={spanCount}
-                                            className={`tabular-nums border border-[#B8C0C5] bg-[#F7F8F9] ${cellPadX} ${cellPadY} text-center align-middle font-extrabold dark:border-[#33463C] dark:bg-[#17261F] print:border-[#B8C0C5] print:bg-[#F7F8F9] ${
+                                            className={`tabular-nums border border-[#B8C0C5] bg-transparent ${cellPadX} ${cellPadY} text-center align-middle font-extrabold dark:border-[#33463C] dark:bg-transparent print:border-[#B8C0C5] print:bg-transparent ${
                                               isSideBySide ? 'text-[10.6px]' : 'text-[12.2px]'
                                             } ${
                                               entry.passed
@@ -780,7 +780,7 @@ export function PublishedTemplateResultCardSheet({
                           return (
                             <tr
                               key={entry.id}
-                              className="bg-white dark:bg-[#0F1914] print:bg-white"
+                              className="bg-transparent dark:bg-transparent print:bg-transparent"
                             >
                               <td
                                 className={`tabular-nums border border-[#C4CBCF] ${cellPadX} ${cellPadY} text-center align-middle font-semibold text-[#374151] leading-[1.35] dark:border-[#33463C] dark:text-[#9CB4A7] print:border-[#C4CBCF] print:text-[#374151]`}

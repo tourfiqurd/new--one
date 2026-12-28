@@ -346,7 +346,7 @@ export function MarksheetSheet({
               src={schoolLogoUrl!.trim()}
               alt=""
               onError={() => setWmFailed(true)}
-              className="h-[340px] w-[340px] object-contain opacity-[0.075] sm:h-[385px] sm:w-[385px] print:h-[112mm] print:w-[112mm] print:opacity-[0.095]"
+              className="h-[360px] w-[360px] object-contain opacity-[0.12] sm:h-[420px] sm:w-[420px] print:h-[118mm] print:w-[118mm] print:opacity-[0.13]"
             />
           </div>
         )}
@@ -452,11 +452,7 @@ export function MarksheetSheet({
                   {summary.rows.map((row, idx) => (
                     <tr
                       key={row.id}
-                      className={
-                        idx % 2 === 1
-                          ? 'bg-[#F6FAF7]/68 dark:bg-[#112019]/75 print:bg-[#F6FAF7]/68'
-                          : 'bg-white/60 dark:bg-[#0D1813]/70 print:bg-white/60'
-                      }
+                      className="bg-transparent dark:bg-transparent print:bg-transparent"
                     >
                       <td
                         className={`tabular-nums border border-[#C0D2C6] px-1.5 ${cellPadY} text-center font-semibold text-[#52645C] dark:border-[#233D30] dark:text-[#9CB4A7] print:border-[#C0D2C6] print:text-[#52645C]`}
